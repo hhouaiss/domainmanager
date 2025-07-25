@@ -26,7 +26,7 @@ export default function DomainForm({ onAddDomain, isLoading }: DomainFormProps) 
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
           placeholder="Enter domain name (e.g., example.com)"
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-gray-900 placeholder-gray-500"
           disabled={isLoading}
         />
         <button

@@ -71,22 +71,22 @@ export default function DomainCard({ domain, onRefresh, onDelete }: DomainCardPr
       ) : domain.whoisData ? (
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="text-gray-600">Registrar:</span>
-            <span className="font-medium">{domain.whoisData.registrar || 'Unknown'}</span>
+            <span className="text-gray-700 sm:text-gray-600">Registrar:</span>
+            <span className="font-medium text-gray-900">{domain.whoisData.registrar || 'Unknown'}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-600">Created:</span>
-            <span className="font-medium">{formatDate(domain.whoisData.creationDate)}</span>
+            <span className="text-gray-700 sm:text-gray-600">Created:</span>
+            <span className="font-medium text-gray-900">{formatDate(domain.whoisData.creationDate)}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-600">Expires:</span>
+            <span className="text-gray-700 sm:text-gray-600">Expires:</span>
             <span className={`font-medium ${isExpired ? 'text-red-600' : isExpiringSoon ? 'text-yellow-600' : 'text-green-600'}`}>
               {formatDate(domain.whoisData.expirationDate)}
             </span>
           </div>
           {daysUntilExpiry !== null && (
             <div className="flex justify-between">
-              <span className="text-gray-600">Days until expiry:</span>
+              <span className="text-gray-700 sm:text-gray-600">Days until expiry:</span>
               <span className={`font-medium ${isExpired ? 'text-red-600' : isExpiringSoon ? 'text-yellow-600' : 'text-green-600'}`}>
                 {isExpired ? 'Expired' : `${daysUntilExpiry} days`}
               </span>

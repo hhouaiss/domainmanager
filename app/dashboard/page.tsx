@@ -162,17 +162,17 @@ export default function Dashboard() {
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <GlobeAltIcon className="h-8 w-8 text-blue-600" />
-              <span className="text-xl font-bold text-gray-900">Domain Manager</span>
+              <GlobeAltIcon className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600" />
+              <span className="text-lg sm:text-xl font-bold text-gray-900">Domain Manager</span>
             </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-gray-600">Welcome, {user?.email}</span>
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <span className="hidden sm:inline text-gray-600">Welcome, {user?.email}</span>
               <button
                 onClick={handleLogout}
                 className="flex items-center space-x-1 text-gray-600 hover:text-gray-900"
               >
                 <ArrowRightOnRectangleIcon className="h-5 w-5" />
-                <span>Logout</span>
+                <span className="hidden sm:inline">Logout</span>
               </button>
             </div>
           </nav>

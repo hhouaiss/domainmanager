@@ -11,16 +11,16 @@ export default function Home() {
               <GlobeAltIcon className="h-8 w-8 text-blue-600" />
               <span className="text-xl font-bold text-gray-900">Domain Manager</span>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-4">
               <Link 
                 href="/login" 
-                className="text-gray-600 hover:text-gray-900 font-medium"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm sm:text-base"
               >
                 Sign In
               </Link>
               <Link 
                 href="/login" 
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                className="bg-blue-600 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm sm:text-base"
               >
                 Get Started
               </Link>
@@ -43,14 +43,14 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 
                 href="/login" 
-                className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors inline-flex items-center justify-center"
+                className="bg-blue-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold text-base sm:text-lg hover:bg-blue-700 transition-colors inline-flex items-center justify-center"
               >
                 Start Managing Domains
-                <ArrowRightIcon className="ml-2 h-5 w-5" />
+                <ArrowRightIcon className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
               <Link 
                 href="#features" 
-                className="border border-gray-300 text-gray-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors"
+                className="border border-gray-300 text-gray-700 px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold text-base sm:text-lg hover:bg-gray-50 transition-colors"
               >
                 Learn More
               </Link>
@@ -124,10 +124,10 @@ export default function Home() {
             </p>
             <Link 
               href="/login" 
-              className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors inline-flex items-center"
+              className="bg-blue-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold text-base sm:text-lg hover:bg-blue-700 transition-colors inline-flex items-center"
             >
               Create Your Account
-              <ArrowRightIcon className="ml-2 h-5 w-5" />
+              <ArrowRightIcon className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
             </Link>
           </div>
         </section>
