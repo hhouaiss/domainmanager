@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { Domain } from '@/types/domain';
@@ -8,7 +8,7 @@ import { fetchWhoisData } from '@/lib/whois';
 import DomainForm from '@/components/DomainForm';
 import DomainCard from '@/components/DomainCard';
 import { GlobeAltIcon, ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
-import { doc, setDoc, getDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
 export default function Dashboard() {
@@ -18,15 +18,7 @@ export default function Dashboard() {
   const [isAddingDomain, setIsAddingDomain] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!user) {
-      router.push('/login');
-      return;
-    }
-    loadUserDomains();
-  }, [user, router]);
-
-  const loadUserDomains = async () => {
+  const loadUserDomains = useCallback(async () => {
     if (!user) return;
     
     try {
@@ -42,7 +34,15 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+    loadUserDomains();
+  }, [user, router, loadUserDomains]);
 
   const saveDomainToFirestore = async (domain: Domain) => {
     if (!user) return;
